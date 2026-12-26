@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoanIQ — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#101B35',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DAE2FF',
+        'on-primary-container': '#101B35',
+        'secondary': '#4169E1',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EEF0FF',
+        'on-secondary-container': '#00287D',
+        'background': '#F5F7FB',
+        'on-background': '#1C2434',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C2434',
+        'surface-variant': '#EFF1F5',
+        'on-surface-variant': '#535E7B',
+        'outline': '#C4C7CA',
+        'outline-variant': '#E0E3E6',
+        'success': '#16A36A',
+        'on-success': '#282828',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#0F5132',
+        'danger': '#E05252',
+        'on-danger': '#1B1B1B',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar -->
+    <aside class="w-64 min-h-[1024px] bg-primary text-on-primary flex flex-col shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="px-6 py-5 border-b border-outline/20 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-md bg-secondary text-on-secondary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span>
+        </div>
+        <div>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary block leading-none">LoanIQ</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">AI Underwriting</span>
+        </div>
+      </div>
+
+      <nav class="flex-1 px-3 py-5 flex flex-col gap-1.5" aria-label="Sidebar navigation">
+        <a href="#overview" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-secondary text-on-secondary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+        </a>
+        <a href="#new-application" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-primary-container hover:bg-surface/10">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">New Application</span>
+        </a>
+        <a href="#history" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-primary-container hover:bg-surface/10">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Prediction History</span>
+        </a>
+        <a href="#analytics" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-primary-container hover:bg-surface/10">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Analytics</span>
+        </a>
+        <a href="#about-model" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-primary-container hover:bg-surface/10">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">memory</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">About Model</span>
+        </a>
+        <a href="#settings" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-primary-container hover:bg-surface/10">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface border-b border-outline-variant px-8 py-4 flex items-center justify-between gap-4">
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Overview</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Portfolio metrics, prediction trends, and recent applications</p>
+        </div>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-secondary text-on-secondary shadow-sm hover:opacity-95">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">New Application</span>
+        </button>
+      </header>
+
+      <main class="p-8 flex flex-col gap-6 max-w-7xl w-full">
+        <!-- Sample Demo Banner -->
+        <div class="rounded-lg bg-secondary-container border border-secondary/20 px-4 py-3 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2.5 text-on-secondary-container">
+            <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">science</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Sample Demo Data Active: Portfolio metrics and trends illustrate underwriting analytics.</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-surface text-primary">Demo Mode</span>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline-variant p-5 shadow-sm hover:-translate-y-1 transition-transform">
+            <div class="flex items-start justify-between">
+              <div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Total Applications</p>
+                <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums mt-1">1,042</p>
+              </div>
+              <div class="w-10 h-10 rounded-md bg-secondary-container text-secondary flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">description</span>
+              </div>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline-variant p-5 shadow-sm hover:-translate-y-1 transition-transform">
+            <div class="flex items-start justify-between">
+              <div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Approved Applications</p>
+                <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums mt-1">719</p>
+              </div>
+              <div class="w-10 h-10 rounded-md bg-success-container text-on-success-container flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+              </div>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline-variant p-5 shadow-sm hover:-translate-y-1 transition-transform">
+            <div class="flex items-start justify-between">
+              <div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Rejected Applications</p>
+                <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums mt-1">323</p>
+              </div>
+              <div class="w-10 h-10 rounded-md bg-danger-container text-on-danger-container flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">cancel</span>
+              </div>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline-variant p-5 shadow-sm hover:-translate-y-1 transition-transform">
+            <div class="flex items-start justify-between">
+              <div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Approval Percentage</p>
+                <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums mt-1">69.0%</p>
+              </div>
+              <div class="w-10 h-10 rounded-md bg-primary-container text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">percent</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-8 bg-surface rounded-lg border border-outline-variant p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Monthly Application Trends</h2>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">6-month volume &amp; approval trajectory (Sample Data)</p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Jul – Dec 2026</span>
+            </div>
+            <svg viewBox="0 0 600 200" class="w-full h-52" role="img" aria-label="Monthly application trends line chart">
+              <line x1="40" y1="160" x2="580" y2="160" stroke="#E0E3E6" stroke-width="1"></line>
+              <line x1="40" y1="110" x2="580" y2="110" stroke="#E0E3E6" stroke-dasharray="4 4" stroke-width="1"></line>
+              <line x1="40" y1="60" x2="580" y2="60" stroke="#E0E3E6" stroke-dasharray="4 4" stroke-width="1"></line>
+              <polyline fill="none" stroke="#4169E1" stroke-width="3" points="60,120 160,105 260,92 360,98 460,70 560,45"></polyline>
+              <polyline fill="none" stroke="#16A36A" stroke-width="3" points="60,136 160,122 260,114 360,118 460,96 560,78"></polyline>
+              <polyline fill="none" stroke="#E05252" stroke-width="2" stroke-dasharray="4 4" points="60,148 160,146 260,145 360,144 460,141 560,138"></polyline>
+              <text x="55" y="182" fill="#535E7B" font-size="11">Jul</text>
+              <text x="155" y="182" fill="#535E7B" font-size="11">Aug</text>
+              <text x="255" y="182" fill="#535E7B" font-size="11">Sep</text>
+              <text x="355" y="182" fill="#535E7B" font-size="11">Oct</text>
+              <text x="455" y="182" fill="#535E7B" font-size="11">Nov</text>
+              <text x="555" y="182" fill="#535E7B" font-size="11">Dec</text>
+            </svg>
+          </div>
+
+          <div class="lg:col-span-4 bg-surface rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Approval vs Rejection</h2>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Portfolio outcome split</p>
+            </div>
+            <div class="flex items-center justify-center py-4">
+              <svg viewBox="0 0 180 180" class="w-44 h-44" role="img" aria-label="Approval vs rejection donut chart">
+                <circle cx="90" cy="90" r="64" fill="none" stroke="#E05252" stroke-width="24"></circle>
+                <circle cx="90" cy="90" r="64" fill="none" stroke="#16A36A" stroke-width="24" stroke-dasharray="277 402" transform="rotate(-90 90 90)"></circle>
+                <text x="90" y="88" text-anchor="middle" fill="#101B35" font-size="20" font-weight="700">69%</text>
+                <text x="90" y="106" text-anchor="middle" fill="#535E7B" font-size="11">Approved</text>
+              </svg>
+            </div>
+            <div class="flex items-center justify-center gap-6 text-label-sm">
+              <span class="flex items-center gap-1.5 text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-success"></span>Approved (719)</span>
+              <span class="flex items-center gap-1.5 text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-danger"></span>Rejected (323)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Applications Table -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface rounded-lg border border-outline-variant shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Recent Applications</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">View All History</span>
+          </div>
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-variant border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-5 py-3 text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">Application ID</span></th>
+                <th scope="col" class="px-5 py-3 text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">Applicant Income</span></th>
+                <th scope="col" class="px-5 py-3 text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">Loan Amount</span></th>
+                <th scope="col" class="px-5 py-3 text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">Status</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="px-5 py-3.5 font-mono text-mono-md text-primary tabular-nums">LNQ-2026-1048</td>
+                <td class="px-5 py-3.5 text-body-md text-on-surface tabular-nums">$7,390</td>
+                <td class="px-5 py-3.5 text-body-md text-on-surface tabular-nums">$165k</td>
+                <td class="px-5 py-3.5"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container text-label-sm font-semibold">Approved</span></td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-mono text-mono-md text-primary tabular-nums">LNQ-2026-1047</td>
+                <td class="px-5 py-3.5 text-body-md text-on-surface tabular-nums">$2,860</td>
+                <td class="px-5 py-3.5 text-body-md text-on-surface tabular-nums">$240k</td>
+                <td class="px-5 py-3.5"><span class="px-2.5 py-1 rounded-full bg-danger-container text-on-danger-container text-label-sm font-semibold">Rejected</span></td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-mono text-mono-md text-primary tabular-nums">LNQ-2026-1046</td>
+                <td class="px-5 py-3.5 text-body-md text-on-surface tabular-nums">$10,322</td>
+                <td class="px-5 py-3.5 text-body-md text-on-surface tabular-nums">$185k</td>
+                <td class="px-5 py-3.5"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container text-label-sm font-semibold">Approved</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

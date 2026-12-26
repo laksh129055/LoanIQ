@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoanIQ — Loan Application Form</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#101B35',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DAE2FF',
+        'on-primary-container': '#101B35',
+        'secondary': '#4169E1',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EEF0FF',
+        'on-secondary-container': '#00287D',
+        'background': '#F5F7FB',
+        'on-background': '#1C2434',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C2434',
+        'surface-variant': '#EFF1F5',
+        'on-surface-variant': '#535E7B',
+        'outline': '#C4C7CA',
+        'outline-variant': '#E0E3E6',
+        'success': '#16A36A',
+        'on-success': '#282828',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#0F5132',
+        'danger': '#E05252',
+        'on-danger': '#1B1B1B',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-64 min-h-[1024px] bg-primary text-on-primary flex flex-col shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="px-6 py-5 border-b border-outline/20 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-md bg-secondary text-on-secondary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span>
+        </div>
+        <div>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary block leading-none">LoanIQ</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">AI Underwriting</span>
+        </div>
+      </div>
+      <nav class="flex-1 px-3 py-5 flex flex-col gap-1.5">
+        <a href="#overview" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-primary-container hover:bg-surface/10">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Overview</span>
+        </a>
+        <a href="#new-application" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-secondary text-on-secondary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">New Application</span>
+        </a>
+        <a href="#history" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-primary-container hover:bg-surface/10">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Prediction History</span>
+        </a>
+        <a href="#analytics" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-primary-container hover:bg-surface/10">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Analytics</span>
+        </a>
+        <a href="#about-model" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-primary-container hover:bg-surface/10">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">memory</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">About Model</span>
+        </a>
+        <a href="#settings" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-primary-container hover:bg-surface/10">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface border-b border-outline-variant px-8 py-4 flex items-center justify-between gap-4">
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">New Loan Application</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Complete applicant personal, financial, and property details</p>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-3 py-1.5 rounded-full bg-background border border-outline-variant text-on-surface-variant">POST /predict</span>
+      </header>
+
+      <main class="p-8 max-w-4xl w-full mx-auto flex flex-col gap-6">
+        <!-- Step Progress -->
+        <div class="bg-surface rounded-lg border border-outline-variant p-4 shadow-sm grid grid-cols-4 gap-3">
+          <div class="flex items-center gap-3 p-3 rounded-md border border-success/40 bg-success-container/40">
+            <span class="w-8 h-8 rounded-md bg-success text-on-success flex items-center justify-center font-label text-label-sm">1</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Personal Info</span>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-md border border-secondary bg-secondary-container">
+            <span class="w-8 h-8 rounded-md bg-secondary text-on-secondary flex items-center justify-center font-label text-label-sm">2</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Financial Info</span>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-md border border-outline-variant bg-background">
+            <span class="w-8 h-8 rounded-md bg-surface-variant text-on-surface-variant flex items-center justify-center font-label text-label-sm">3</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Property Info</span>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-md border border-outline-variant bg-background">
+            <span class="w-8 h-8 rounded-md bg-surface-variant text-on-surface-variant flex items-center justify-center font-label text-label-sm">4</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Review &amp; Submit</span>
+          </div>
+        </div>
+
+        <!-- Form Card -->
+        <form class="bg-surface rounded-lg border border-outline-variant p-8 shadow-sm flex flex-col gap-6">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Section B – Financial Information</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-1">Provide monthly income, requested loan amount, repayment term, and credit history.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Applicant Monthly Income ($) *</span>
+              <input type="number" value="5000" class="w-full rounded-md border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface tabular-nums focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Gross monthly income before taxes</span>
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Co-applicant Monthly Income ($) *</span>
+              <input type="number" value="2000" class="w-full rounded-md border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface tabular-nums focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Enter 0 if applying individually</span>
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Loan Amount (in thousands $) *</span>
+              <input type="number" value="150" class="w-full rounded-md border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface tabular-nums focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Loan Amount Term (months) *</span>
+              <select class="w-full rounded-md border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:border-secondary focus-visible:ring-2 focus-visible:ring-secondary focus:outline-none">
+                <option selected>360 months (30 years)</option>
+                <option>240 months (20 years)</option>
+                <option>180 months (15 years)</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Live DTI / EMI Estimator -->
+          <div class="rounded-lg bg-background border border-outline-variant p-4 grid grid-cols-3 gap-4">
+            <div>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Combined Monthly Income</p>
+              <p data-design-text-token="title-lg" class="font-title text-title-lg text-primary tabular-nums mt-0.5">$7,000</p>
+            </div>
+            <div>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Est. Monthly EMI (8.5%)</p>
+              <p data-design-text-token="title-lg" class="font-title text-title-lg text-primary tabular-nums mt-0.5">$1,153</p>
+            </div>
+            <div>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Estimated DTI Ratio</p>
+              <p data-design-text-token="title-lg" class="font-title text-title-lg text-on-success-container tabular-nums mt-0.5">16%</p>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-outline-variant flex items-center justify-between">
+            <button type="button" class="px-4 py-2.5 rounded-md border border-outline-variant bg-surface text-primary font-label text-label-lg">Previous</button>
+            <button type="button" class="px-5 py-2.5 rounded-md bg-secondary text-on-secondary font-label text-label-lg">Next Step</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

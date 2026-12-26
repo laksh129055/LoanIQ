@@ -1,0 +1,82 @@
+{
+  "best_model": "Logistic Regression",
+  "evaluation_method": "80/20 holdout split, random_state=42; preprocessing fitted inside each training pipeline",
+  "comparison": {
+    "Logistic Regression": {
+      "accuracy": 0.8947368421052632,
+      "precision": 0.8727272727272727,
+      "recall": 0.7868852459016393,
+      "roc_auc": 0.9593340958190367,
+      "best_params": {}
+    },
+    "K-Nearest Neighbours": {
+      "accuracy": 0.8631578947368421,
+      "precision": 0.8571428571428571,
+      "recall": 0.6885245901639344,
+      "roc_auc": 0.9301054771889694,
+      "best_params": {
+        "classifier__n_neighbors": 7
+      }
+    },
+    "Gaussian Naive Bayes": {
+      "accuracy": 0.8578947368421053,
+      "precision": 0.8695652173913043,
+      "recall": 0.6557377049180327,
+      "roc_auc": 0.950692591180582,
+      "best_params": {}
+    }
+  },
+  "dataset": {
+    "total_rows_in_csv": 1000,
+    "labelled_rows_used": 950,
+    "rows_without_approval_label_excluded": 50,
+    "approved_rows": 298,
+    "rejected_rows": 652,
+    "approval_rate": 0.3136842105263158,
+    "feature_count": 18,
+    "feature_columns": [
+      "Applicant_Income",
+      "Coapplicant_Income",
+      "Employment_Status",
+      "Age",
+      "Marital_Status",
+      "Dependents",
+      "Credit_Score",
+      "Existing_Loans",
+      "DTI_Ratio",
+      "Savings",
+      "Collateral_Value",
+      "Loan_Amount",
+      "Loan_Term",
+      "Loan_Purpose",
+      "Property_Area",
+      "Education_Level",
+      "Gender",
+      "Employer_Category"
+    ],
+    "numeric_columns": [
+      "Applicant_Income",
+      "Coapplicant_Income",
+      "Age",
+      "Dependents",
+      "Credit_Score",
+      "Existing_Loans",
+      "DTI_Ratio",
+      "Savings",
+      "Collateral_Value",
+      "Loan_Amount",
+      "Loan_Term"
+    ],
+    "categorical_columns": [
+      "Employment_Status",
+      "Marital_Status",
+      "Loan_Purpose",
+      "Property_Area",
+      "Education_Level",
+      "Gender",
+      "Employer_Category"
+    ],
+    "identifier_excluded": true
+  },
+  "default_threshold": 0.5
+}
