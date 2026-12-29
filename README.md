@@ -16,7 +16,7 @@
 <p>LoanIQ brings the supplied LoanIQ HTML page designs into one Streamlit application and integrates the Logistic Regression model trained from the supplied Jupyter notebook and CSV dataset.</p>
 <p>Users can enter an applicant profile, run a prediction, review the result, view saved prediction history, and explore analytics based on the supplied dataset.</p>
 <p><strong>LoanIQ is an end-to-end supervised machine-learning pipeline for binary classification of loan approval. It compares K-Nearest Neighbours (KNN), Logistic Regression, and Gaussian Naive Bayes, and includes Exploratory Data Analysis (EDA), feature engineering and preprocessing, and model evaluation using Accuracy, Precision, Recall, F1-score, and ROC-AUC. Logistic Regression is selected for the deployed prediction workflow.</strong></p>
-<p><strong>Live demo:</strong> <a href="https://loaniq129055.streamlit.app/">https://loaniq129055.streamlit.app/</a></p>
+<p><strong>Live demo:</strong> <a href="https://loaniq-delta.vercel.app/">https://loaniq129055.streamlit.app/</a></p>
 <h2>Features</h2>
 <ul>
 <li><strong>Home and overview dashboard:</strong> summary metrics, model performance, and recent application activity.</li>
@@ -138,12 +138,11 @@ pip install -r requirements.txt
 </code></pre>
 <p>This regenerates the model and metrics in <code>artifacts/</code>. Ensure any replacement dataset has the expected schema and correctly labelled <code>Loan_Approved</code> target.</p>
 <h2>Deployment</h2>
-<p>LoanIQ is deployed on <strong>Streamlit Community Cloud</strong>:</p>
-<p><strong>Live application:</strong> <a href="https://loaniq129055.streamlit.app/">https://loaniq129055.streamlit.app/</a></p>
+<p>LoanIQ is deployed on <strong> Vercel </strong>:</p>
+<p><strong>Live application:</strong> <a href="https://loaniq-delta.vercel.app/"></a></p>
 <p>To deploy or redeploy:</p>
 <ol>
 <li>Push the project files to the <code>main</code> branch of the GitHub repository.</li>
-<li>Open <a href="https://share.streamlit.io/">https://share.streamlit.io/</a> and sign in.</li>
 <li>Create an app and select <code>laksh129055/LoanIQ</code>.</li>
 <li>Select branch <code>main</code>.</li>
 <li>Set the main file path to <code>app.py</code>.</li>
