@@ -2,9 +2,9 @@
   <h1>LoanIQ</h1>
   <p><strong>Minimalist Loan Approval Estimator &amp; Trained Logistic Regression Interface</strong></p>
   <p>
-    <a href="https://YOUR-VERCEL-URL.vercel.app">Live Demo (Vercel)</a>
+    <a href="https://loaniq-delta.vercel.app/">Live Demo (Vercel)</a>
     &middot;
-    <a href="https://github.com/laksh129055/YOUR-REPO-NAME">Repository</a>
+    <a href="https://github.com/laksh129055/LoanIQ.git">Repository</a>
     &middot;
     <a href="#model-evaluation">Model Metrics</a>
     &middot;
