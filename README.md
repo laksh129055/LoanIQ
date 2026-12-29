@@ -1,162 +1,215 @@
-<h1>LoanIQ — AI Loan Approval System</h1>
-<p align="center">
-  <strong>A Streamlit web application that demonstrates a machine-learning-based loan approval prediction workflow.</strong>
-</p>
+<div align="center">
+  <h1>LoanIQ</h1>
+  <p><strong>Minimalist Loan Approval Estimator &amp; Trained Logistic Regression Interface</strong></p>
+  <p>
+    <a href="https://YOUR-VERCEL-URL.vercel.app">Live Demo (Vercel)</a>
+    &middot;
+    <a href="https://github.com/laksh129055/YOUR-REPO-NAME">Repository</a>
+    &middot;
+    <a href="#model-evaluation">Model Metrics</a>
+    &middot;
+    <a href="#run-locally">Run Locally</a>
+  </p>
+</div>
 
-<p align="center">
-  <a href="https://loaniq-delta.vercel.app/"><strong>🚀 Open the live LoanIQ application</strong></a>
-  ·
-  <a href="https://github.com/laksh129055/LoanIQ">GitHub repository</a>
+<hr />
+
+<h2>Overview</h2>
+<p>
+  <strong>LoanIQ</strong> is a static, editorial-style web application connected directly to the
+  <code>LogisticRegression</code> model trained on <code>loan_approval_data.csv</code>.
+  All preprocessing steps (<code>SimpleImputer</code>, <code>LabelEncoder</code>,
+  <code>OneHotEncoder</code>, <code>StandardScaler</code>) and the fitted model weights
+  are exported directly into <code>js/data.js</code>, enabling instant client-side inference
+  on Vercel with zero backend server, database, or cold starts.
 </p>
 
 <blockquote>
-<p><strong>Educational-use notice:</strong> LoanIQ is a student project and an ML demonstration. A prediction marked “Approved” or “Rejected” is not an actual bank/NBFC decision, loan offer, sanction, or financial advice. Do not use it as the sole basis for real lending decisions.</p>
+  <strong>Educational Disclaimer:</strong> LoanIQ produces predicted probabilities from a
+  historical study dataset. Outputs are for educational demonstration only and do not
+  represent actual loan offers, credit approvals, or financial advice.
 </blockquote>
-<h2>Overview</h2>
-<p>LoanIQ brings the supplied LoanIQ HTML page designs into one Streamlit application and integrates the Logistic Regression model trained from the supplied Jupyter notebook and CSV dataset.</p>
-<p>Users can enter an applicant profile, run a prediction, review the result, view saved prediction history, and explore analytics based on the supplied dataset.</p>
-<p><strong>LoanIQ is an end-to-end supervised machine-learning pipeline for binary classification of loan approval. It compares K-Nearest Neighbours (KNN), Logistic Regression, and Gaussian Naive Bayes, and includes Exploratory Data Analysis (EDA), feature engineering and preprocessing, and model evaluation using Accuracy, Precision, Recall, F1-score, and ROC-AUC. Logistic Regression is selected for the deployed prediction workflow.</strong></p>
-<p><strong>Live demo:</strong> <a href="https://loaniq-delta.vercel.app/">https://loaniq129055.streamlit.app/</a></p>
-<h2>Features</h2>
+
+<h2>Key Features</h2>
 <ul>
-<li><strong>Home and overview dashboard:</strong> summary metrics, model performance, and recent application activity.</li>
-<li><strong>New loan application:</strong> personal, employment, financial, credit-score, loan-purpose, and property details.</li>
-<li><strong>AI prediction:</strong> Logistic Regression classification with an estimated approval probability and configurable decision threshold.</li>
-<li><strong>Prediction result:</strong> applicant summary and downloadable prediction report.</li>
-<li><strong>Prediction history:</strong> searchable and filterable history with CSV export.</li>
-<li><strong>Analytics:</strong> charts exploring approval patterns by income, loan amount, credit score, and debt-to-income ratio.</li>
-<li><strong>About Model:</strong> comparison of Logistic Regression, K-Nearest Neighbours, and Gaussian Naive Bayes.</li>
-<li><strong>Settings:</strong> adjust the classification threshold and view the loaded model status.</li>
+  <li><strong>Interactive 3D Application Folio:</strong> WebGL (Three.js r128) double-sided curling ledger sheet with live approval meter animation (900 ms).</li>
+  <li><strong>Four-Chapter Application Form:</strong> 18 applicant inputs organized across <em>Personal</em>, <em>Financial</em>, <em>Credit</em>, and <em>Property &amp; Collateral</em> chapters with preset profiles.</li>
+  <li><strong>Exact Model Inference:</strong> Live browser scoring reproducing <code>scikit-learn</code> <code>predict_proba</code> to machine precision (max absolute error: <code>1.110e-16</code> across 12 holdout test rows).</li>
+  <li><strong>Explainability &amp; What-If Analysis:</strong> Signed log-odds factor breakdown on every estimate plus real-time credit score, DTI, and loan amount sliders on the result page.</li>
+  <li><strong>Real Holdout Analytics:</strong> Applicant income distribution, approval rates by loan amount and credit score, DTI quartiles by outcome, and strongest correlations with <code>Loan_Approved</code>.</li>
+  <li><strong>Threshold Calibration:</strong> Interactive slider using the real 81-point holdout curve (<code>0.10</code> to <code>0.90</code>) displaying live Accuracy, Precision, Recall, Approved %, and Confusion Matrix.</li>
+  <li><strong>Workspace Tools:</strong> Searchable and sortable local history, side-by-side applicant comparison, print-ready PDF report export, Light/Dark/Auto theme switching, and keyboard shortcuts (<code>?</code>, <code>[</code>, <code>]</code>, <code>Alt+1..6</code>, <code>T</code>, <code>Esc</code>).</li>
 </ul>
-<h2>Machine-learning model</h2>
-<p>The project compares three classification algorithms on the same 80/20 holdout split (<code>random_state=42</code>):</p>
-<ol>
-<li>Logistic Regression</li>
-<li>K-Nearest Neighbours (with a grid search over <code>n_neighbors</code> values of 3, 5, 7, and 9)</li>
-<li>Gaussian Naive Bayes</li>
-</ol>
-<p>Logistic Regression is selected for the deployed application. The final pipeline is fitted on all labelled rows and saved as <code>artifacts/loan_approval_model.joblib</code>.</p>
-<h3>Holdout evaluation</h3>
-<p>| Algorithm | Accuracy | Precision | Recall | F1-score | ROC-AUC |
-|---|---:|---:|---:|---:|
-| <strong>Logistic Regression</strong> | <strong>89.47%</strong> | <strong>87.27%</strong> | <strong>78.69%</strong> | <strong>82.76%</strong> | <strong>95.93%</strong> |
-| K-Nearest Neighbours | 86.32% | 85.71% | 68.85% | 76.36% | 93.01% |
-| Gaussian Naive Bayes | 85.79% | 86.96% | 65.57% | 74.77% | 95.07% |</p>
-<p>These scores describe one holdout split of the supplied dataset only. F1-score is calculated as the harmonic mean of Precision and Recall. They are not a measure of real-world lending performance or a guarantee of prediction quality for new populations.</p>
-<h3>Preprocessing</h3>
-<p>Preprocessing is included inside the scikit-learn pipeline:</p>
-<ul>
-<li>Numeric missing values are imputed using the median.</li>
-<li>Numeric features are standardised using <code>StandardScaler</code>.</li>
-<li>Categorical missing values are imputed using the most frequent category.</li>
-<li>Categorical features are one-hot encoded with unknown categories handled by the encoder.</li>
-</ul>
-<p><code>Applicant_ID</code> is excluded because it is an identifier. The original model's feature set includes the remaining 18 applicant fields, including <code>Gender</code> and <code>Marital_Status</code>.</p>
-<h2>Dataset and input notes</h2>
-<p>The supplied CSV contains 1,000 records. There are 950 rows with a <code>Loan_Approved</code> label; the other 50 rows have no approval label and are excluded from training. The labelled subset contains 298 approved and 652 rejected records.</p>
-<p>The model uses these 18 input features:</p>
-<ul>
-<li><code>Applicant_Income</code></li>
-<li><code>Coapplicant_Income</code></li>
-<li><code>Employment_Status</code></li>
-<li><code>Age</code></li>
-<li><code>Marital_Status</code></li>
-<li><code>Dependents</code></li>
-<li><code>Credit_Score</code></li>
-<li><code>Existing_Loans</code></li>
-<li><code>DTI_Ratio</code></li>
-<li><code>Savings</code></li>
-<li><code>Collateral_Value</code></li>
-<li><code>Loan_Amount</code></li>
-<li><code>Loan_Term</code></li>
-<li><code>Loan_Purpose</code></li>
-<li><code>Property_Area</code></li>
-<li><code>Education_Level</code></li>
-<li><code>Gender</code></li>
-<li><code>Employer_Category</code></li>
-</ul>
-<p>The current form follows the feature names and supported input ranges of the supplied training data. For example, it uses <code>Credit_Score</code>, not a binary <code>Credit_History</code> field.</p>
-<p><strong>Important about geography and currency:</strong> This deployed version uses the original model and original input form. It has <strong>not</strong> been retrained on an India-specific loan dataset and does not implement the later India-focused form changes. The app currently displays <code>$</code> symbols for monetary fields, but the supplied CSV does not document a currency unit. Therefore, the values should be treated as the dataset's original units—not assumed to be USD or INR. The model has not been validated against Indian bank/NBFC lending outcomes, Indian CIBIL policies, or product-specific underwriting rules.</p>
-<p>The form's numeric ranges are limited to the ranges represented in the training data. Predictions for inputs outside those ranges, or from populations and loan products not represented in the dataset, may be unreliable.</p>
-<h2>Technology stack</h2>
-<ul>
-<li>Python</li>
-<li>Streamlit</li>
-<li>pandas and NumPy</li>
-<li>scikit-learn</li>
-<li>joblib</li>
-<li>Plotly</li>
-<li>SQLite for local prediction history</li>
-</ul>
-<h2>Project structure</h2>
-<pre><code class="language-text">LoanIQ/
-├── app.py                          # Streamlit application
-├── train_model.py                  # Model comparison and training script
-├── requirements.txt                # Python dependencies
-├── run_windows.bat                 # Windows launcher
-├── .gitignore
-├── .streamlit/
-│   └── config.toml                 # Streamlit configuration
-├── artifacts/
-│   ├── loan_approval_model.joblib  # Saved Logistic Regression pipeline
-│   └── model_metrics.json          # Holdout evaluation results
+
+<h2>Dataset &amp; Preprocessing Pipeline</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Stage</th>
+      <th>Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Source Dataset</strong></td>
+      <td><code>data/loan_approval_data.csv</code> (1,000 rows &times; 20 columns; 950 non-null and 50 missing per column)</td>
+    </tr>
+    <tr>
+      <td><strong>Missing Values</strong></td>
+      <td><code>SimpleImputer(strategy="mean")</code> on 12 numeric columns; <code>SimpleImputer(strategy="most_frequent")</code> on 8 string columns including <code>Loan_Approved</code> (50 missing targets imputed as <code>No</code>)</td>
+    </tr>
+    <tr>
+      <td><strong>Class Balance</strong></td>
+      <td>Imputed (n = 1,000): <strong>702 Rejected (70.2%)</strong> / <strong>298 Approved (29.8%)</strong><br />Raw non-null targets (n = 950): 652 No / 298 Yes</td>
+    </tr>
+    <tr>
+      <td><strong>Encoding</strong></td>
+      <td><code>LabelEncoder</code> on <code>Education_Level</code> (Graduate = 0, Not Graduate = 1) and <code>Loan_Approved</code> (No = 0, Yes = 1); <code>OneHotEncoder(sparse_output=False)</code> on 6 remaining categorical columns (<strong>34 encoded features</strong>)</td>
+    </tr>
+    <tr>
+      <td><strong>Train / Test Split</strong></td>
+      <td><code>train_test_split(test_size=0.2, random_state=42)</code> &rarr; 800 train / 200 test (139 No, 61 Yes)</td>
+    </tr>
+    <tr>
+      <td><strong>Feature Scaling</strong></td>
+      <td><code>StandardScaler()</code> fitted on <code>X_train</code> and applied to <code>X_test</code></td>
+    </tr>
+    <tr>
+      <td><strong>ID Handling</strong></td>
+      <td><code>Applicant_ID</code> was retained by the training notebook; browser inference pins it to the training imputer mean (<code>501.22</code>) for new applicants</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="model-evaluation">Model Evaluation (80/20 Holdout, n = 200)</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Algorithm</th>
+      <th align="right">Accuracy</th>
+      <th align="right">Precision</th>
+      <th align="right">Recall</th>
+      <th align="right">F1 Score</th>
+      <th align="right">ROC-AUC</th>
+      <th>Confusion Matrix <code>[[TN, FP], [FN, TP]]</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Logistic Regression</strong> (connected live)</td>
+      <td align="right"><strong>87.0%</strong></td>
+      <td align="right"><strong>78.7%</strong></td>
+      <td align="right"><strong>78.7%</strong></td>
+      <td align="right"><strong>78.7%</strong></td>
+      <td align="right">90.7%</td>
+      <td><code>[[126, 13], [13, 48]]</code></td>
+    </tr>
+    <tr>
+      <td>K-Nearest Neighbours (<code>best k=9</code>)</td>
+      <td align="right">72.5%</td>
+      <td align="right">58.8%</td>
+      <td align="right">32.8%</td>
+      <td align="right">42.1%</td>
+      <td align="right">80.3%</td>
+      <td><code>[[125, 14], [41, 20]]</code></td>
+    </tr>
+    <tr>
+      <td>Gaussian Naive Bayes</td>
+      <td align="right">85.5%</td>
+      <td align="right">77.6%</td>
+      <td align="right">73.8%</td>
+      <td align="right">75.6%</td>
+      <td align="right"><strong>92.3%</strong></td>
+      <td><code>[[126, 13], [16, 45]]</code></td>
+    </tr>
+  </tbody>
+</table>
+<p>
+  <em>Note:</em> Gaussian Naive Bayes achieves the highest ROC-AUC (92.3%), while
+  <strong>Logistic Regression</strong> leads Accuracy (87.0%), Precision (78.7%),
+  Recall (78.7%), and F1 Score (78.7%) and powers live predictions in the UI.
+</p>
+
+<details>
+  <summary><strong>Logistic Regression Baseline Preset Checks</strong></summary>
+  <br />
+  <table>
+    <thead>
+      <tr>
+        <th>Preset</th>
+        <th>Profile Summary</th>
+        <th align="right">Predicted Probability</th>
+        <th>Verdict (th = 0.50)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>01</code> Dataset Mean</td>
+        <td>Rounded training means and modes</td>
+        <td align="right">17.50%</td>
+        <td>Rejected</td>
+      </tr>
+      <tr>
+        <td><code>02</code> Low Debt Ratio</td>
+        <td>Higher credit score, lower DTI, MNC employer, stronger collateral</td>
+        <td align="right">92.69%</td>
+        <td>Approved</td>
+      </tr>
+      <tr>
+        <td><code>03</code> Stretched Profile</td>
+        <td>Lower credit score, larger loan amount, elevated DTI</td>
+        <td align="right">0.28%</td>
+        <td>Rejected</td>
+      </tr>
+    </tbody>
+  </table>
+</details>
+
+<h2>Repository Structure</h2>
+<pre><code>.
+├── index.html                        # Entry point and app shell
+├── css/
+│   └── styles.css                    # Monochrome editorial design system and motion rules
+├── js/
+│   ├── data.js                       # Exported sklearn pipeline, weights, datasets, and scorer
+│   ├── app.js                        # Routing, 4-chapter form, history, comparison, and controls
+│   ├── charts.js                     # SVG bar, box-plot, correlation, and threshold charts
+│   ├── sheet3d.js                    # Interactive Three.js 3D curling application folio
+│   ├── carousel3d.js                 # Scroll-driven 3D editorial showcase
+│   └── magazine.js                   # Diagonal full-screen 3D page-curl transitions
+├── assets/                           # Local photography and background textures
 ├── data/
-│   └── loan_approval_data.csv      # Supplied training dataset
-├── notebooks/
-│   └── Loan_approval_data.ipynb    # Original Jupyter notebook
-└── reference_pages/                # Supplied HTML design references
-</code></pre>
-<p>The app creates <code>loan_history.db</code> and <code>app_settings.json</code> locally when required. These are runtime files and should not be committed to GitHub.</p>
-<h2>Run locally</h2>
-<p>Use Python 3.10 or newer.</p>
-<h3>1. Clone the repository</h3>
-<pre><code class="language-bash">git clone https://github.com/laksh129055/LoanIQ.git
-cd LoanIQ
-</code></pre>
-<h3>2. Create and activate a virtual environment</h3>
-<p><strong>Windows PowerShell:</strong></p>
-<pre><code class="language-powershell">python -m venv .venv
-.venv\Scripts\Activate.ps1
-</code></pre>
-<p><strong>macOS / Linux:</strong></p>
-<pre><code class="language-bash">python3 -m venv .venv
-source .venv/bin/activate
-</code></pre>
-<h3>3. Install dependencies</h3>
-<pre><code class="language-bash">python -m pip install --upgrade pip
-pip install -r requirements.txt
-</code></pre>
-<h3>4. Start the application</h3>
-<pre><code class="language-bash">streamlit run app.py
-</code></pre>
-<p>Open the local URL printed by Streamlit (normally <a href="http://localhost:8501/">http://localhost:8501/</a>).</p>
-<p>On Windows, you can also use <code>run_windows.bat</code> after installing the dependencies.</p>
-<h2>Retrain the model</h2>
-<p>The pre-trained model and evaluation metrics are already included, so retraining is not required to run the app.</p>
-<p>To train the models again using the supplied CSV:</p>
-<pre><code class="language-bash">python train_model.py --csv data/loan_approval_data.csv --output artifacts
-</code></pre>
-<p>This regenerates the model and metrics in <code>artifacts/</code>. Ensure any replacement dataset has the expected schema and correctly labelled <code>Loan_Approved</code> target.</p>
-<h2>Deployment</h2>
-<p>LoanIQ is deployed on <strong> Vercel </strong>:</p>
-<p><strong>Live application:</strong> <a href="https://loaniq-delta.vercel.app/"></a></p>
-<p>To deploy or redeploy:</p>
-<ol>
-<li>Push the project files to the <code>main</code> branch of the GitHub repository.</li>
-<li>Create an app and select <code>laksh129055/LoanIQ</code>.</li>
-<li>Select branch <code>main</code>.</li>
-<li>Set the main file path to <code>app.py</code>.</li>
-<li>Deploy. Streamlit installs the packages from <code>requirements.txt</code>.</li>
-</ol>
-<p>Keep the <code>artifacts/</code>, <code>data/</code>, and <code>.streamlit/</code> folders in the repository. Do not upload <code>.venv</code>, credentials, API keys, private applicant records, or <code>.streamlit/secrets.toml</code>.</p>
-<h2>Storage and privacy notes</h2>
+│   └── loan_approval_data.csv        # Training dataset (1,000 rows, 20 columns)
+├── artifacts/
+│   └── loan_approval_model.joblib    # Serialized scikit-learn pipeline and models
+├── train_model.py                    # Reproducible training script matching the notebook
+└── .gitignore                        # Ignores Python cache, venvs, and local DB files</code></pre>
+
+<h2 id="run-locally">Run Locally</h2>
+<p><strong>Frontend (no build step or dependencies required):</strong></p>
+<pre><code>python -m http.server 4173</code></pre>
+<p>Then open <code>http://localhost:4173</code> in your browser.</p>
+
+<p><strong>Retrain the serialized Python artifact (optional):</strong></p>
+<pre><code>pip install pandas scikit-learn joblib
+python train_model.py</code></pre>
+
+<h2>Privacy &amp; Browser Storage</h2>
+<p>
+  No user application inputs are transmitted to external servers and no tracking cookies
+  are set. Saved estimates, threshold settings, and display theme preferences stay inside
+  the visitor's browser via <code>localStorage</code> keys
+  (<code>liq_hist</code>, <code>liq_th</code>, and <code>liq_theme</code>).
+</p>
+
+<h2>Tech Stack</h2>
 <ul>
-<li>Prediction history is stored in a local SQLite database (<code>loan_history.db</code>). Streamlit Community Cloud's local filesystem is not a durable database service; history may be lost after an app rebuild or environment replacement.</li>
-<li>This prototype does not provide production authentication, role-based access, or a complete privacy/security framework.</li>
-<li>Do not enter real applicants' Aadhaar, PAN, bank-account details, passwords, or other sensitive KYC information.</li>
-<li>For multi-user or production use, add appropriate authentication, access controls, audit logging, privacy safeguards, and managed persistent storage.</li>
+  <li><strong>Frontend:</strong> Vanilla HTML5, CSS3, JavaScript (ES5/ES6), Three.js r128 (WebGL), Google Fonts (<code>Newsreader</code>, <code>Archivo</code>, <code>Material Symbols Sharp</code>)</li>
+  <li><strong>ML Pipeline:</strong> Python, pandas, scikit-learn (<code>LogisticRegression</code>, <code>KNeighborsClassifier</code>, <code>GaussianNB</code>, <code>StandardScaler</code>, <code>OneHotEncoder</code>, <code>LabelEncoder</code>, <code>SimpleImputer</code>), joblib</li>
+  <li><strong>Hosting:</strong> Vercel (static deployment)</li>
 </ul>
-<h2>Disclaimer</h2>
-<p>LoanIQ is an educational machine-learning project for demonstration and experimentation. Its output reflects a classifier trained on the supplied dataset labels. It is not an offer, sanction, rejection, or commitment by any lender. Actual loan eligibility depends on the lender's current product terms, verification process, policies, and complete applicant assessment.</p>
+
 <hr />
-<p>Built with Python, Streamlit, scikit-learn, pandas, NumPy, Plotly, SQLite, and GitHub.</p>
+<p align="center">
+  Built by <strong>Laksh Kumar Soni</strong> (<a href="https://github.com/laksh129055">@laksh129055</a>)
+</p>
