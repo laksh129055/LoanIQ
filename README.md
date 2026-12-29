@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <a href="https://loaniq129055.streamlit.app/"><strong>🚀 Open the live LoanIQ application</strong></a>
+  <a href="https://loaniq-delta.vercel.app/"><strong>🚀 Open the live LoanIQ application</strong></a>
   ·
   <a href="https://github.com/laksh129055/LoanIQ">GitHub repository</a>
 </p>
